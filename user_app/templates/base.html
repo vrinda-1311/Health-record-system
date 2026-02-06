@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Health Record System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #f1f8ff);
+      color: #1f2937;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 80px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    nav .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f766e;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #0f766e;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 100px 80px;
+      gap: 60px;
+    }
+
+    .hero-text {
+      max-width: 600px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #064e3b;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #4b5563;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+    }
+
+    .btn {
+      padding: 14px 34px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(20, 184, 166, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(20, 184, 166, 0.5);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: #0f766e;
+      border: 2px solid #0f766e;
+    }
+
+    .btn-secondary:hover {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    .hero-image {
+      flex: 1;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Features */
+    .features {
+      padding: 80px;
+      background: #ffffff;
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 60px;
+      color: #064e3b;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      background: #f9fafb;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #0f766e;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      background: #064e3b;
+      color: #e5e7eb;
+      padding: 40px 80px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      nav {
+        padding: 20px 40px;
+      }
+
+      .features {
+        padding: 60px 40px;
+      }
+
+      footer {
+        padding: 30px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Health Record System</div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Your Health. Secure. Organized. Always With You.</h1>
+      <p>
+        A Personal Health Record System that helps you store, manage, and access your medical data anytime, anywhere. Safe, private, and designed just for you.
+      </p>
+      <div class="hero-buttons">
+        <a href="{% url 'login' %}"  class="btn btn-primary">Sign In</a>
+        <a href="{% url 'signup' %}" class="btn btn-secondary">Register</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80" alt="Digital Healthcare">
+
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <h2>Why Choose Our PHR System?</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Secure Records</h3>
+        <p>Your medical data is encrypted and protected with industry-level security standards.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Easy Access</h3>
+        <p>Access your health records anytime from anywhere using a simple and intuitive interface.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Complete History</h3>
+        <p>Maintain prescriptions, lab reports, and visit history all in one place.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Doctor Friendly</h3>
+        <p>Share your records securely with healthcare professionals when needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>© 2026 Personal Health Record System. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My Medical Conditions{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">My Medical Conditions</h2>
+
+        <a href="" class="btn btn-primary">
+            + Add Condition
+        </a>
+    </div>
+
+    {% if object_list %}
+        <div class="card shadow-sm">
+            <div class="card-body p-0">
+
+                <table class="table table-striped mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Condition</th>
+                            <th>Diagnosed Date</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for condition in object_list %}
+                        <tr>
+                            <td>{{ condition.condition_name }}</td>
+                            <td>{{ condition.diagonsed_date }}</td>
+                            <td class="text-capitalize">{{ condition.status }}</td>
+                            <td>{{ condition.notes|default:"—" }}</td>
+
+                            <td class="text-center">
+                                <a href="" class="btn btn-sm btn-warning">
+                                    Edit
+                                </a>
+
+                                <a href="" class="btn btn-sm btn-danger">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    {% else %}
+        <div class="alert alert-info">
+            No medical conditions added yet.
+            <a href="">Add one now</a>!
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

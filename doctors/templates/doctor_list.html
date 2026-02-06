@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors List</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background: linear-gradient(140deg, #d9f6ff, #e8f9f1, #d4e7ff);
+
+        }
+
+        .header {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #0f172a;
+        }
+
+        .add-btn {
+            background: #14b8a6;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .add-btn i {
+            margin-right: 6px;
+        }
+
+        .add-btn:hover {
+            background: #0f766e;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .icon {
+            width: 60px;
+            height: 60px;
+            background: #14b8a6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #0f172a;
+            font-size: 18px;
+        }
+
+        .speciality {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .info {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .info i {
+            color: #14b8a6;
+            margin-right: 8px;
+        }
+
+        .actions {
+            margin-top: 15px;
+        }
+
+        .actions a {
+            text-decoration: none;
+            margin-right: 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .edit {
+            color: #2563eb;
+        }
+
+        .delete {
+            color: #dc2626;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: #64748b;
+            font-size: 16px;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1><i class="fas fa-user-doctor"></i> Doctors</h1>
+        <a href="{% url 'doctor_add' %}" class="add-btn">
+            <i class="fas fa-plus"></i> Add Doctor
+        </a>
+    </div>
+
+    <div class="container">
+        {% for doctor in doctors %}
+        <div class="card">
+            <div class="icon">
+                <i class="fas fa-user-doctor"></i>
+            </div>
+
+            <h3>Dr. {{ doctor.name }}</h3>
+            <div class="speciality">{{ doctor.specialization }}</div>
+
+            <div class="info">
+                <p><i class="fas fa-phone"></i>{{ doctor.phone }}</p>
+                <p><i class="fas fa-envelope"></i>{{ doctor.consulted_date }}</p>
+                <p><i class="fas fa-hospital"></i>{{ doctor.phone_number }}</p>
+            </div>
+
+            <div class="actions">
+                <a href="{% url 'doctor_update' doctor.id %}" class="edit">
+                    <i class="fas fa-pen"></i> Edit
+                </a>
+                <a href="{% url 'doctor_delete' doctor.id %}" class="delete">
+                    <i class="fas fa-trash"></i> Delete
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty">
+            <i class="fas fa-heart-pulse"></i><br>
+            No doctors added yet
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

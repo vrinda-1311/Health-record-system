@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Condition | Personal Health Record</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(140deg, #d9f6ff, #e8f9f1, #d4e7ff);
+            background-size: 400% 400%;
+            animation: gradientBG 18s ease infinite;
+            margin: 0;
+            padding: 0;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        .container {
+            max-width: 420px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 600;
+            color: #2a577f;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            width: 75px;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #4d4d4d;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, select, textarea {
+            width: 95%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #bcd7e7;
+            background: #f6fbff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #4da7dc;
+            box-shadow: 0 0 8px rgba(77, 167, 220, 0.3);
+        }
+
+        button {
+            background: #2a89c8;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background: #226c9c;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- LOGO -->
+        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" class="logo" alt="Health Logo">
+
+        <div class="title">Medical Condition</div>
+        <div class="subtitle">Add your health condition details securely</div>
+
+        <form action="" method="post">
+            {% csrf_token %}
+            {{ form }}
+
+            <button type="submit">
+                <i class="fa-solid fa-file-medical"></i> Submit
+            </button>
+        </form>
+
+        <div class="footer-text">
+            Personal Health Record System © 2025
+        </div>
+    </div>
+
+</body>
+</html>

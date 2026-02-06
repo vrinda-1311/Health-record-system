@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medications</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            opacity: 0.95;
+            margin-top: 8px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -30px auto 50px;
+            padding: 0 20px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .add-btn {
+            background: #0f766e;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .add-btn i {
+            margin-right: 6px;
+        }
+
+        .add-btn:hover {
+            background: #115e59;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            background: #ecfeff;
+            color: #0f766e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 12px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .info {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+
+        .info i {
+            color: #0f766e;
+            margin-right: 6px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .actions a {
+            font-size: 13px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .edit {
+            color: #2563eb;
+        }
+
+        .delete {
+            color: #dc2626;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .empty i {
+            font-size: 40px;
+            color: #0f766e;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <h1><i class="fas fa-pills"></i> Medications</h1>
+    <p>Manage your prescribed medications</p>
+</div>
+
+<div class="container">
+
+    <div class="top-actions">
+        <a href="{% url 'medication_add' %}" class="add-btn">
+            <i class="fas fa-plus"></i> Add Medication
+        </a>
+    </div>
+
+    {% if medications %}
+    <div class="grid">
+
+        {% for med in medications %}
+        <div class="card">
+            <div class="card-header">
+                <div class="icon">
+                    <i class="fas fa-capsules"></i>
+                </div>
+                <h3>{{ med.name }}</h3>
+            </div>
+
+            <div class="info">
+                <p><i class="fas fa-clock"></i> Dosage: {{ med.dosage }}</p>
+                <p><i class="fas fa-calendar"></i> Duration: {{ med.start_date }} – {{ med.end_date }}</p>
+            </div>
+
+            <div class="actions">
+                <a href="{% url 'medication_update' med.id %}" class="edit">
+                    <i class="fas fa-pen"></i> Edit
+                </a>
+                <a href="{% url 'medication_delete' med.id %}" class="delete">
+                    <i class="fas fa-trash"></i> Delete
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+    {% else %}
+        <div class="empty">
+            <i class="fas fa-prescription-bottle-medical"></i>
+            <h3>No medications found</h3>
+            <p>Add your first medication to start tracking</p>
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

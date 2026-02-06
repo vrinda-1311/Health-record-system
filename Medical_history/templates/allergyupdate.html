@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Allergy | Personal Health Record</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            background: linear-gradient(140deg, #d9f6ff, #e8f9f1, #d4e7ff);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 540px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            padding: 35px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-icon {
+            width: 60px;
+            height: 60px;
+            background: #14b8a6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin: 0 auto 12px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #0f766e;
+        }
+
+        .header p {
+            margin-top: 6px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        form p {
+            margin: 0;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px 10px 38px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #14b8a6;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+        }
+
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-update {
+            background: linear-gradient(135deg, #14b8a6, #0f766e);
+            color: #ffffff;
+        }
+
+        .btn-update:hover {
+            opacity: 0.95;
+        }
+
+        .btn-cancel {
+            background: #e5e7eb;
+            color: #374151;
+            text-decoration: none;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #6b7280;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="header-icon">
+            <i class="fas fa-allergies"></i>
+        </div>
+        <h1>Edit Allergy</h1>
+        <p>Update your allergy information safely</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <p>
+            <label>Allergy Type</label>
+            <div class="input-group">
+                <i class="fas fa-capsules"></i>
+                {{ form.allergy_type }}
+            </div>
+        </p>
+
+        <p>
+            <label>Reaction</label>
+            <div class="input-group">
+                <i class="fas fa-heart-pulse"></i>
+                {{ form.reaction }}
+            </div>
+        </p>
+
+        <p>
+            <label>Severity</label>
+            <div class="input-group">
+                <i class="fas fa-triangle-exclamation"></i>
+                {{ form.severity }}
+            </div>
+        </p>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-update">
+                <i class="fas fa-save"></i> Update
+            </button>
+            <a href="{% url 'view_allergy' %}" class="btn btn-cancel">
+                <i class="fas fa-arrow-left"></i> Cancel
+            </a>
+        </div>
+    </form>
+
+    <div class="note">
+        ⚠ Always keep your allergy information up to date for safer treatment
+    </div>
+
+</div>
+
+</body>
+</html>
